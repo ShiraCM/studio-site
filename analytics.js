@@ -6,7 +6,7 @@
    - generate_lead: someone sent the contact form or the packages form
    - email_click: someone clicked the email address */
 (function () {
-  var GA_ID = '';
+  var GA_ID = 'G-4H9HQRM6Q7';   // Shira Svei Design Studio, shira@shirasvei.com (Nov 28)
   if (!GA_ID) return;
   var s = document.createElement('script');
   s.async = true;
