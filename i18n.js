@@ -91,8 +91,8 @@
       location.reload();
     });
     // beside the logo (owner, Nov 26: "put the hebrew button next to the logo")
-    var brand = document.querySelector('header .brand');
-    if (brand) brand.after(b); else nav.insertBefore(b, nav.querySelector('.btn-primary') || nav.firstChild);
+    // in the menu row under the centred logo, just before the call (owner, Nov 28: the shanawinteriors.com look)
+    nav.insertBefore(b, nav.querySelector('.nav-call') || nav.querySelector('.menu-panel') || null);
   }
 
   document.addEventListener('DOMContentLoaded', function () {

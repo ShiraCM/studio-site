@@ -14,6 +14,7 @@
 
 <header class="top">
   <div class="wrap">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-icon" aria-hidden="true"></span><span class="menu-word">Menu</span></button>
     <a class="brand" href="#top" aria-label="Shira Svei Design Studio, back to top">
       <svg class="brand-mark" viewBox="0 0 1917 1549" aria-hidden="true" focusable="false"><defs><path id="ssg" d="M629 -29Q511 -29 422.5 8.5Q334 46 272 110L138 -20H103V427H142Q165 345 203.5 270.5Q242 196 299.0 137.5Q356 79 434.0 45.0Q512 11 613 11Q713 11 785.5 46.0Q858 81 897.0 145.5Q936 210 936 299Q936 383 892.5 440.0Q849 497 777.5 539.0Q706 581 620.5 617.0Q535 653 449.5 694.0Q364 735 292.5 792.0Q221 849 177.5 931.0Q134 1013 134 1132Q134 1252 194.0 1339.0Q254 1426 352.5 1473.0Q451 1520 567 1520Q660 1520 739.5 1490.5Q819 1461 879 1402L1011 1520H1044V1085H1005Q973 1211 914.0 1299.0Q855 1387 772.0 1432.0Q689 1477 583 1477Q455 1477 387.0 1414.0Q319 1351 319 1248Q319 1173 362.0 1120.5Q405 1068 475.5 1028.0Q546 988 631.0 951.5Q716 915 800.5 871.5Q885 828 955.5 768.5Q1026 709 1069.0 624.0Q1112 539 1112 418Q1112 282 1050.0 181.5Q988 81 879.0 26.0Q770 -29 629 -29Z" transform="translate(-103 1520) scale(1 -1)"/></defs><use href="#ssg"/><use href="#ssg" transform="translate(1917 0) scale(-1 1)"/></svg><span class="brand-text"><span class="brand-word">Shira Svei</span><span class="brand-sub">Design Studio</span></span>
     </a>
@@ -21,8 +22,9 @@
       <a class="hide-sm" href="projects.html">Projects</a>
       <a class="hide-sm" href="guide.html">Buyer’s guide</a>
       <a class="hide-sm" href="packages.html">Packages</a>
-      <a class="btn btn-primary" href="https://calendar.app.google/oiMrJbxqETnfsCGP8" target="_blank" rel="noopener">Free <span class="xs-hide">30-min </span>call</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-icon" aria-hidden="true"></span><span class="menu-word">Menu</span></button>
+      <a class="hide-sm" href="#about">Meet Shira</a>
+          <a class="nav-call" href="https://calendar.app.google/oiMrJbxqETnfsCGP8" target="_blank" rel="noopener">Free 30-min call</a>
+      
       <div class="menu-panel" id="site-menu" hidden>
         <a href="#model">How we help</a>
         <a href="#about">Meet Shira</a>
@@ -31,16 +33,23 @@
         <a href="guide.html">Buyer’s guide</a>
         <a href="packages.html">Packages</a>
         <a href="contact.html">Let’s talk</a>
+        <a href="https://calendar.app.google/oiMrJbxqETnfsCGP8" target="_blank" rel="noopener">Book a free call</a>
       </div>
     </nav>
   </div>
 </header>
 
 <main id="top">
-<section class="feature" aria-labelledby="hero-h">
-  <div class="feature-pic"><img src="img/al-dining.jpg" width="1600" height="1200" fetchpriority="high" alt="A dining room we designed: a wooden table with cream chairs under glass pendant lights, beside a wall of books."></div>
-  <div class="feature-scrim" aria-hidden="true"></div>
-  <div class="wrap feature-copy">
+<!-- Home landing (owner, Nov 28: "this is the look i'm going for", shanawinteriors.com): the photos run full width
+     with nothing on top, as a slow slideshow of our rooms; the words follow below, centred. Every word is kept. -->
+<section class="show" aria-label="Rooms we designed">
+  <div class="sl-track"><figure class="sl on"><img src="img/al-dining.jpg" width="1600" height="1200" alt="A dining room we designed: a wooden table with cream chairs under glass pendant lights, beside a wall of books." style="object-position:50% 58%" fetchpriority="high"></figure><figure class="sl"><img src="img/kitchen-render-styled.webp" width="1779" height="884" alt="The Neve Amim kitchen we designed: greige cabinets with brass handles, a pale stone island and two glass pendants." style="object-position:50% 55%" loading="lazy"></figure><figure class="sl"><img src="img/al-primary-bedroom.jpg" width="1600" height="818" alt="A primary bedroom we designed: an upholstered bed in layered linens, a recessed shelf and soft afternoon light." style="object-position:50% 55%" loading="lazy"></figure><figure class="sl"><img src="img/tub-render-styled.webp" width="2000" height="938" alt="A bathroom we designed: dark stone-look tile, a charcoal vanity with copper taps and a white tub." style="object-position:50% 50%" loading="lazy"></figure></div>
+  <button type="button" class="sl-arr sl-prev" aria-label="Previous photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+  <button type="button" class="sl-arr sl-next" aria-label="Next photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+  <div class="sl-dots"><button type="button" class="sl-dot" aria-label="Photo 1 of 4" aria-current="true"></button><button type="button" class="sl-dot" aria-label="Photo 2 of 4"></button><button type="button" class="sl-dot" aria-label="Photo 3 of 4"></button><button type="button" class="sl-dot" aria-label="Photo 4 of 4"></button></div>
+</section>
+<section class="intro" aria-labelledby="hero-h">
+  <div class="wrap intro-in">
     <h1 id="hero-h">Buying an apartment in Israel shouldn’t mean navigating the process <em>alone.</em></h1>
     <p class="feature-niche">Specializing in <a class="niche-link" href="guide.html#compare-h"><em>pre-construction apartments</em></a> in Israel</p>
     <p class="lede">From reimagining your floor plan to selecting finishes and navigating the complexities of the Israeli contractor process, we guide overseas buyers through every stage of transforming a pre-construction apartment into a home designed around their needs.</p>
@@ -53,6 +62,29 @@
     </div>
   </div>
 </section>
+<script>
+  // the slideshow: a slow crossfade every 6 seconds, arrows and dots, paused while you hover or focus it;
+  // with reduced motion it stays on the first photo until you choose another
+  (function(){
+    var box=document.querySelector('.show'); if(!box) return;
+    var sl=[].slice.call(box.querySelectorAll('.sl')), dots=[].slice.call(box.querySelectorAll('.sl-dot')), i=0, t=null;
+    var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(n){ i=(n+sl.length)%sl.length;
+      sl.forEach(function(s,k){ s.classList.toggle('on',k===i); });
+      dots.forEach(function(d,k){ if(k===i) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); }); }
+    function play(){ stop(); if(!still) t=setInterval(function(){ go(i+1); },6000); }
+    function stop(){ if(t) clearInterval(t); t=null; }
+    box.querySelector('.sl-prev').addEventListener('click',function(){ go(i-1); play(); });
+    box.querySelector('.sl-next').addEventListener('click',function(){ go(i+1); play(); });
+    dots.forEach(function(d,k){ d.addEventListener('click',function(){ go(k); play(); }); });
+    box.addEventListener('mouseenter',stop); box.addEventListener('mouseleave',play);
+    box.addEventListener('focusin',stop); box.addEventListener('focusout',play);
+    var x0=null; box.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
+    box.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; x0=null;
+      if(Math.abs(dx)>40){ go(i+(dx<0?1:-1)); play(); } },{passive:true});
+    play();
+  })();
+</script>
 
 <!-- Phones (owner, Nov 26, after a visitor found the phone version "a little overwhelming"): a slim bar under the
      header with the page's four parts; the one you're in is underlined (app.js). Hidden on wider screens. -->
