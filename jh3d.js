@@ -372,7 +372,7 @@ async function start() {
   ];
   function drawLabels(t) {
     sg.save();
-    sg.font = '600 23px "Hanken Grotesk", "Assistant", Helvetica, Arial, sans-serif';
+    sg.font = '600 23px "Hanken Grotesk", "Heebo", Helvetica, Arial, sans-serif';
     sg.textAlign = 'center'; sg.textBaseline = 'middle';
     try { sg.letterSpacing = '4px'; } catch (e) {}
     for (const [name, x, y, from, to] of LABELS) {

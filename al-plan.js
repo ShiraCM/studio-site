@@ -106,7 +106,7 @@
   function labels(g, t) {
       g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
       for (const [name, x, y, from, to, size = 37] of LABELS) {
-        g.font = '600 ' + size + 'px "Hanken Grotesk", "Assistant", Helvetica, Arial, sans-serif';
+        g.font = '600 ' + size + 'px "Hanken Grotesk", "Heebo", Helvetica, Arial, sans-serif';
         try { g.letterSpacing = Math.round(size / 6) + 'px'; } catch (e) {}
         let a = 1;
         if (from != null) a *= clamp01((t - from) / .6);
