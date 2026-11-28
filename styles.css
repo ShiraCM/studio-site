@@ -1716,3 +1716,14 @@ html[dir="rtl"] .sl-arr svg{transform:scaleX(-1)}
 .intro .feature-services{width:max-content;max-width:100%}
 .intro .feature-tag,.intro .lede,.intro h1{justify-self:center}
 .intro .feature-services span::before{content:none!important}@media (min-width:761px){.intro .feature-services span+span::before{content:"·"!important;display:inline;width:auto;height:auto;background:none;margin:0 12px;color:var(--olive)}}
+
+/* Home (owner, Nov 28: "you don't see right away what my specialty is" … "sitting at the top of the photo but the
+   photo is faded there"): the top of the slideshow fades into stone and the specialty line sits on it. */
+.show{height:min(calc(100svh - 200px),640px)}
+.show::before{content:"";position:absolute;inset:0 0 auto 0;height:38%;z-index:1;pointer-events:none;background:linear-gradient(180deg,var(--stone) 0%,color-mix(in srgb,var(--stone) 88%,transparent) 30%,color-mix(in srgb,var(--stone) 0%,transparent) 100%)}
+.show-cap{position:absolute;z-index:2;left:50%;top:clamp(20px,3.2vw,40px);transform:translateX(-50%);width:min(900px,88vw);margin:0;text-align:center;color:var(--ink);font:400 clamp(24px,2.6vw,38px)/1.15 var(--display);text-wrap:balance}
+.show-cap em{font-style:italic;color:var(--olive)}
+.sl-arr,.sl-dots{z-index:3}
+.intro{padding-top:clamp(40px,5vw,64px)}
+@media (max-width:760px){.show{height:58svh}.show::before{height:42%}.show-cap{font-size:22px;top:16px;width:90vw}}
+html[dir="rtl"] .intro .feature-niche{border:0;padding:0}
