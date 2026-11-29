@@ -24,7 +24,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 // Rooms for the tour, plan px [x0, y0, x1, y1], in the order the camera visits them.
 const ROOMS = [
   { key: 'kitchen', name: 'Kitchen', note: 'Moved into the open plan, on space borrowed from the entry and the laundry closet.', img: 'img/jh-kitchen-real.webp', pos: '26% 50%', r: [700, 440, 970, 760], zoom: .9 },
-  { key: 'dining', name: 'Kitchen and dining', note: 'Cooking, dining and living now share one open room.', img: 'img/jh-styled-dining.jpg', r: [560, 700, 920, 1100] },
+  { key: 'dining', name: 'Kitchen and dining', note: 'Cooking, dining and living now share one open room.', img: 'img/jh-styled-salon.webp', r: [560, 700, 920, 1100] },
   { key: 'kids', name: 'Children’s room', note: 'The developer’s kitchen, now a third bedroom.', img: 'img/jh-styled-kids.jpg', r: [968, 442, 1192, 806] },
   { key: 'main', name: 'Main bedroom', note: 'A continuous wall of closets, with the fridge and pantry tucked behind it.', img: 'img/jh-styled-bedroom.jpg', r: [216, 442, 529, 789] },
   { key: 'safe', name: 'Second bedroom', note: 'The reinforced safe room, furnished as a bedroom for two.', img: 'img/jh-styled-bedroom2.jpg', r: [60, 60, 380, 402] }

@@ -49,7 +49,10 @@ window.__sendInquiry = function (endpoint, data) {
       img.tabIndex = 0;
       img.setAttribute('role', 'button');
       function open() {
-        big.src = img.dataset.zoom || img.src; big.alt = img.alt; cap.textContent = img.alt;
+        big.src = img.dataset.zoom || img.src; big.alt = img.alt;
+        // under a gallery picture, just the room name from its caption (owner, Nov 29); otherwise the description
+        var fig = img.closest('.spread figure'), fc = fig && fig.querySelector('figcaption');
+        cap.textContent = fc ? fc.textContent.trim() : img.alt;
         if (dlg.showModal) dlg.showModal();
       }
       img.addEventListener('click', open);

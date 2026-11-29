@@ -1741,3 +1741,7 @@ html[lang="he"] .intro .feature-tag,html[lang="he"] .show-cap em,html[lang="he"]
 .ofields input{font:400 16px/1.4 var(--body);color:var(--ink);background:var(--on-night);border:1px solid transparent;border-radius:3px;padding:11px 13px;width:100%;min-height:44px}
 .ofields input:focus{outline:2px solid #C9D39E;outline-offset:1px}
 @media (max-width:620px){.ofields{grid-template-columns:1fr}.obar.has-fields{position:static}}
+
+/* Kaduri page top (Nov 29): the owner's new living-and-dining photo is less wide than the old one, so on wide
+   screens it is cropped top and bottom; sit the crop low so the table and the beige floor show, not the ceiling */
+@media (min-width:901px){.case-hero:not(.nv-hero) .case-hero-pic img{object-position:50% 78%}}
