@@ -1757,3 +1757,35 @@ header.top .brand-mark{color:var(--olive);height:136px;opacity:.22;overflow:visi
   .top .wrap{height:84px;padding-top:0}
   header.top .brand-mark{height:84px}
 }
+
+/* ===== Logo in the middle of the menu (owner, Nov 29) =====
+   Computers (1000px and wider): one header row, Projects / Buyer's guide / Packages on the left, the chandelier logo
+   in the middle (a little larger, owner: "the larger one"), Meet Shira / עברית / the free call on the right. The whole
+   row stays at the top as you scroll. Narrower screens keep the logo-above-menu (tablet) and phone headers. */
+@media (min-width:1000px){
+  header.top{top:0}
+  .top .wrap{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:0;padding:50px 0 34px}
+  header.top nav.links{display:contents}
+  header.top nav.links>a,header.top nav.links>.lang-btn{order:3;margin:0 clamp(12px,1.5vw,22px);font-size:12px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap}
+  header.top nav.links>.lang-btn{font-size:13px;letter-spacing:0;text-transform:none}
+  header.top nav.links>a:nth-child(-n+3){order:1}
+  header.top .brand{order:2;margin:0 clamp(30px,3.8vw,64px);padding:8px 0}
+  header.top .brand-mark{height:134px}
+  header.top .brand-word{font-size:24px}
+  header.top .brand-sub{font-size:11px;margin-top:2px}
+}
+@media (min-width:1000px){
+  html{scroll-padding-top:112px}
+  .top .wrap,header.top .brand-mark,header.top .brand-word,header.top .brand-sub{transition:padding .25s ease,height .25s ease,font-size .25s ease}
+  header.top.is-compact .wrap{padding:18px 0 14px}
+  header.top.is-compact .brand-mark{height:92px}
+  header.top.is-compact .brand-word{font-size:19px}
+  header.top.is-compact .brand-sub{font-size:9px}
+  /* parts that stick while you scroll sit below the slim header (about 96px) */
+  .story-media .k3d-stage{top:calc(96px + 3svh);height:calc(94svh - 96px)}
+  .about-head,.guide-intro h2{top:124px}
+  .jh-scrolly .jh-stage{top:104px}
+}
+@media (min-width:1000px) and (prefers-reduced-motion:reduce){
+  .top .wrap,header.top .brand-mark,header.top .brand-word,header.top .brand-sub{transition:none}
+}

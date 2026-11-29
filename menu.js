@@ -71,3 +71,17 @@
   }, { passive: true });
 
 })();
+
+/* Header shrinks once you scroll (owner, Nov 29: logo in the middle of the menu). On computers the whole header row
+   stays at the top, so after the first 40px it slims down (class is-compact; the CSS only acts at 1000px and wider). */
+(function () {
+  var hdr = document.querySelector('header.top');
+  if (!hdr) return;
+  var on = false;
+  function check() {
+    var want = (window.scrollY || window.pageYOffset) > 40;
+    if (want !== on) { on = want; hdr.classList.toggle('is-compact', on); }
+  }
+  window.addEventListener('scroll', check, { passive: true });
+  check();
+})();
