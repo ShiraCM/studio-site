@@ -1745,3 +1745,15 @@ html[lang="he"] .intro .feature-tag,html[lang="he"] .show-cap em,html[lang="he"]
 /* Kaduri page top (Nov 29): the owner's new living-and-dining photo is less wide than the old one, so on wide
    screens it is cropped top and bottom; sit the crop low so the table and the beige floor show, not the ceiling */
 @media (min-width:901px){.case-hero:not(.nv-hero) .case-hero-pic img{object-position:50% 78%}}
+
+/* ===== Chandelier logo (owner, Nov 29; preview) =====
+   Her S's hang from a fine chain and ring under a ceiling canopy, with five crystals below (card/chandelier).
+   The mark is taller than the S's alone (S's = 47% of its height), so the S's are drawn a little smaller and the
+   logo row gets room above and below. The chain and crystals take the olive via currentColor. */
+header.top .brand-mark{color:var(--olive);height:136px;opacity:.22;overflow:visible}
+.top .wrap{padding-top:46px}
+@media (min-width:761px){header.top{top:-132px}header.top nav.links{padding-top:34px}}
+@media (max-width:760px){
+  .top .wrap{height:84px;padding-top:0}
+  header.top .brand-mark{height:84px}
+}
