@@ -48,6 +48,7 @@
         <a href="packages.html">Packages</a>
         <a href="contact.html">Let’s talk</a>
         <a href="https://calendar.app.google/oiMrJbxqETnfsCGP8" target="_blank" rel="noopener">Book a free call</a>
+        <a href="https://wa.me/972527663717" target="_blank" rel="noopener">Chat on WhatsApp</a>
       </div>
     </nav>
   </div>
@@ -62,7 +63,7 @@
       <h1>Let’s talk about <em>your apartment.</em></h1>
       <p class="lede">Buying an apartment on paper from an Israeli contractor? Reach out while you’re reviewing the sales plan, or after you’ve signed while changes are still possible.</p>
       <p class="lede">Tell us what you’re buying for, what you need to make room for, and when your next decisions are due.</p>
-      <p class="lede">We’re available during Israel and U.S. business hours.</p>
+      <p class="lede">We’re available during Israel and U.S. business hours. You can also <a href="https://wa.me/972527663717" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
       <div class="send-list">
         <span class="label">Helpful to send</span>
         <ul class="ticks">
@@ -74,9 +75,14 @@
       </div>
       <img src="img/evening-kitchen.webp" alt="Open kitchen with dark pendant lights behind a gray sofa" width="800" height="1208" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px;margin-top:8px">
     </div>
-    <form class="form" id="inquiry-form" data-email="shira@shirasvei.com" novalidate>
+    <form class="form" id="inquiry-form" data-email="shira@shirasvei.com" data-endpoint="https://script.google.com/macros/s/AKfycbz5Ea0s0JKWF1822jSxRM5gI-UtUfRGwfJXa__Q98vJ4DYSV9tyhHLWNWcilp_OWZD6/exec" novalidate>
       <span class="label">Your apartment inquiry</span>
       <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+      <div class="row">
+        <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        <label for="f-phone">Phone or WhatsApp <small>optional</small><input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <div class="row">
         <label for="f-stage">Where you are<select id="f-stage" name="stage">
           <option>Reviewing the contractor’s sales plan</option>
@@ -113,7 +119,7 @@
         <output id="copy-status" aria-live="polite"></output>
       </div>
       <textarea id="copy-fallback" aria-label="Inquiry text to copy" rows="6" hidden readonly></textarea>
-      <p class="fine">Sending opens your email app with your message ready. Check it and press Send there.</p>
+      <p class="fine">Your inquiry comes straight to us, and we’ll reply by email.</p>
     </form>
   </div>
 </section>

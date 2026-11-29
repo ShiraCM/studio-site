@@ -48,6 +48,7 @@
         <a href="packages.html">Packages</a>
         <a href="contact.html">Let’s talk</a>
         <a href="https://calendar.app.google/oiMrJbxqETnfsCGP8" target="_blank" rel="noopener">Book a free call</a>
+        <a href="https://wa.me/972527663717" target="_blank" rel="noopener">Chat on WhatsApp</a>
       </div>
     </nav>
   </div>
@@ -81,7 +82,7 @@
       </ul>
     </section>
 
-    <form class="ogroup opick" id="pick-form" data-email="shira@shirasvei.com" aria-labelledby="og-pk" novalidate>
+    <form class="ogroup opick" id="pick-form" data-email="shira@shirasvei.com" data-endpoint="https://script.google.com/macros/s/AKfycbz5Ea0s0JKWF1822jSxRM5gI-UtUfRGwfJXa__Q98vJ4DYSV9tyhHLWNWcilp_OWZD6/exec" aria-labelledby="og-pk" novalidate>
       <h2 id="og-pk">Packages</h2>
       <p class="operk"><b>Every package includes:</b> An in-person kitchen showroom visit to choose your kitchen materials and finishes.</p>
       <ul><li class="oitem" id="floor-plan" data-name="Floor plan redesign">
@@ -110,6 +111,11 @@
           <span class="label" id="o-count">Nothing ticked yet</span>
           <small>Tick what interests you and send it to us. There’s no commitment.</small>
         </div>
+        <div class="ofields" hidden>
+          <label for="o-name">Your name<input id="o-name" name="name" autocomplete="name" required></label>
+          <label for="o-email">Your email<input id="o-email" name="email" type="email" autocomplete="email" required></label>
+          <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
         <div class="oact">
           <button class="btn btn-ghost-light" type="submit" disabled>Send us my selection</button>
           <output id="o-status" aria-live="polite"></output>
@@ -131,7 +137,7 @@
           <a class="btn btn-primary" href="contact.html">Tell us about your apartment</a>
           <a class="btn btn-ghost" href="packages.html">See packages</a>
         </div>
-        <p class="close-intro">Want us to look at your plan first? <a href="https://calendar.app.google/oiMrJbxqETnfsCGP8" target="_blank" rel="noopener">Start with a free 30-minute call.</a></p>
+        <p class="close-intro">Want us to look at your plan first? <a href="https://calendar.app.google/oiMrJbxqETnfsCGP8" target="_blank" rel="noopener">Start with a free 30-minute call.</a> Or <a href="https://wa.me/972527663717" target="_blank" rel="noopener">message us on WhatsApp.</a></p>
       </div>
       <p>Tell us what you’re buying for and which decisions are coming up.</p>
     </div>

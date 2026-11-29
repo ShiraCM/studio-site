@@ -1,3 +1,15 @@
+// Sends a form straight to the studio (Nov 29): POST to the Google Apps Script web app in data-endpoint, which saves a
+// row in the "Website inquiries" sheet and emails the studio. Resolves on success; rejects so the caller can fall back.
+var PAGE_T0 = Date.now();
+window.__sendInquiry = function (endpoint, data) {
+  data.t = String(Date.now() - PAGE_T0);
+  data.lang = document.documentElement.lang || 'en';
+  data.page = location.pathname;
+  return fetch(endpoint, { method: 'POST', body: new URLSearchParams(data) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (!j || !j.ok) throw new Error('not sent'); });
+};
+
 (function () {
   // Before/after sliders
   document.querySelectorAll('.compare').forEach(function (box) {
@@ -57,20 +69,39 @@
     }
     fromHash();
     window.addEventListener('hashchange', fromHash);
-    form.addEventListener('input', function () { status.textContent = ''; fallback.hidden = true; });
+    form.addEventListener('input', function () { if (status.textContent !== 'Sending…') status.textContent = ''; fallback.hidden = true; });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
       var v = new FormData(form);
       var lines = ['Hello Shira Svei Design Studio team,', '', 'Could we discuss the plans for this apartment?', '',
         'Name: ' + String(v.get('name')).trim(),
+        'Email: ' + String(v.get('email') || '').trim(),
         'Stage: ' + v.get('stage')];
+      if (String(v.get('phone') || '').trim()) lines.push('Phone or WhatsApp: ' + String(v.get('phone')).trim());
       if (pkg.value) lines.push('Package: ' + pkg.selectedOptions[0].textContent);
       if (v.get('purpose')) lines.push('Plans for the apartment: ' + v.get('purpose'));
       if (String(v.get('deadline') || '').trim()) lines.push('Next deadline: ' + String(v.get('deadline')).trim());
       lines.push('Project and upcoming decisions: ' + String(v.get('details')).trim());
       var text = lines.join('\n');
-      var to = form.getAttribute('data-email');
+      var to = form.getAttribute('data-email'), endpoint = form.getAttribute('data-endpoint');
+      var btn = form.querySelector('button[type=submit]');
+      if (endpoint && !form.dataset.failed) {
+        btn.disabled = true; status.textContent = 'Sending…';
+        window.__sendInquiry(endpoint, {
+          form: 'contact', website: v.get('website') || '', name: String(v.get('name')).trim(), email: String(v.get('email')).trim(),
+          phone: String(v.get('phone') || '').trim(), stage: v.get('stage') || '', purpose: v.get('purpose') || '',
+          package: pkg.value ? pkg.selectedOptions[0].textContent : '', deadline: String(v.get('deadline') || '').trim(),
+          details: String(v.get('details')).trim()
+        }).then(function () {
+          form.reset(); fromHash();
+          status.textContent = 'Thank you. Your inquiry is on its way to us, and we’ll reply by email.';
+        }, function () {
+          form.dataset.failed = '1';
+          status.textContent = 'We couldn’t send it just now. Press Send inquiry again to send it from your email app instead.';
+        }).then(function () { btn.disabled = false; });
+        return;
+      }
       if (to) {
         location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Apartment inquiry: ' + String(v.get('name')).trim()) + '&body=' + encodeURIComponent(text);
         status.textContent = 'Your email app should open with your message ready. Press Send there.';
@@ -100,8 +131,11 @@
     var n = picked().length;
     countEl.textContent = !n ? 'Nothing ticked yet' : n === 1 ? '1 package ticked' : n + ' packages ticked';
     submit.disabled = !n;
-    statusEl.textContent = ''; fallback.hidden = true;
+    if (fields) { fields.hidden = !n; form.querySelector('.obar').classList.toggle('has-fields', !!n); }
+    if (!sending) statusEl.textContent = '';
+    fallback.hidden = true;
   }
+  var fields = form.querySelector('.ofields'), sending = false;
   form.addEventListener('change', update);
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -109,7 +143,25 @@
     var lines = ['Hello Shira Svei Design Studio team,', '', 'I’m interested in:', ''];
     list.forEach(function (li) { lines.push('• ' + li.dataset.name); });
     lines.push('', 'About my apartment (project, city, where I am in the process):', '');
-    var text = lines.join('\n'), to = form.getAttribute('data-email');
+    var text = lines.join('\n'), to = form.getAttribute('data-email'), endpoint = form.getAttribute('data-endpoint');
+    if (endpoint && fields && !form.dataset.failed) {
+      var nameEl = form.elements.namedItem('name'), emailEl = form.elements.namedItem('email');
+      if (!nameEl.reportValidity() || !emailEl.reportValidity()) return;
+      sending = true; submit.disabled = true; statusEl.textContent = 'Sending…';
+      window.__sendInquiry(endpoint, {
+        form: 'packages', website: form.elements.namedItem('website').value, name: nameEl.value.trim(), email: emailEl.value.trim(),
+        packages: list.map(function (li) { return li.dataset.name; }).join(', ')
+      }).then(function () {
+        sending = false;
+        list.forEach(function (li) { li.querySelector('input').checked = false; });
+        update();
+        statusEl.textContent = 'Thank you. Your selection is on its way to us, and we’ll reply by email.';
+      }, function () {
+        sending = false; form.dataset.failed = '1'; submit.disabled = false;
+        statusEl.textContent = 'We couldn’t send it just now. Press the button again to send it from your email app instead.';
+      });
+      return;
+    }
     if (to) {
       location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Packages I’m interested in') + '&body=' + encodeURIComponent(text);
       statusEl.textContent = 'Your email app should open with your selection. Add a line about your apartment and press Send.';
