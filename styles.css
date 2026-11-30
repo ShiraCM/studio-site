@@ -1864,3 +1864,5 @@ header.top .brand-mark{color:var(--olive);height:136px;opacity:.22;overflow:visi
 .kw-form .kw-again:disabled{opacity:.5;cursor:default}
 .kw-spark{color:var(--olive);font-size:13px}
 @media (prefers-reduced-motion:reduce){.kw-form .kw-again{transition:none}}
+/* testimonial: Send waits while the AI is writing (Nov 30) */
+.kw-form button[type=submit]:disabled{opacity:.45;cursor:wait}

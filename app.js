@@ -289,6 +289,7 @@ window.__sendInquiry = function (endpoint, data) {
 
   // The AI writes the testimonial from their answers (Apps Script form=compose, Claude); if that isn't available
   // (no key yet, daily cap, network), the answers joined together stand in, so the page always works.
+  var sendBtn = form.querySelector('button[type=submit]');
   var again = document.getElementById('kw-again'), aiNote = document.getElementById('kw-ai'), writing = document.getElementById('kw-writing');
   function answersData() {
     var v = new FormData(form), d = { form: 'compose', services: v.getAll('services').join(', ') };
@@ -301,11 +302,11 @@ window.__sendInquiry = function (endpoint, data) {
   function write(isAgain, plain) {
     var endpoint = form.getAttribute('data-endpoint');
     var done = function (t, ai) {
-      writing.hidden = true; final.disabled = false; again.disabled = false;
+      writing.hidden = true; final.disabled = false; again.disabled = false; sendBtn.disabled = false;
       final.value = made = t; aiNote.hidden = !ai; fit();
     };
     if (!endpoint) { done(plain, false); return; }
-    writing.hidden = false; final.disabled = true; again.disabled = true;
+    writing.hidden = false; final.disabled = true; again.disabled = true; sendBtn.disabled = true;
     if (!isAgain) final.value = '';
     fit();
     var d = answersData(); if (isAgain) d.again = '1';
@@ -326,6 +327,12 @@ window.__sendInquiry = function (endpoint, data) {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (step2.hidden) { document.getElementById('kw-make').click(); return; }
+    // never send before the testimonial is written, or with the box left empty
+    if (!writing.hidden || final.disabled) return;
+    if (!final.value.trim()) {
+      status.textContent = he() ? 'ההמלצה ריקה. כתבו אותה בתיבה, ואז שלחו.' : 'The testimonial is empty. Write it in the box, then send it.';
+      final.focus(); return;
+    }
     if (!final.reportValidity() || !form.querySelector('[name=consent]').reportValidity()) return;
     var v = new FormData(form);
     var data = { form: 'testimonial', website: v.get('website') || '', services: v.getAll('services').join(', '),
