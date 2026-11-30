@@ -1831,3 +1831,23 @@ header.top .brand-mark{color:var(--olive);height:136px;opacity:.22;overflow:visi
 .kw-form{scroll-margin-top:120px}
 [dir=rtl] .kw-card textarea{border-left:0;border-right:2px solid var(--olive);padding:4px 18px 4px 0}
 [dir=rtl] .kw-card figcaption{padding-left:0;padding-right:20px}
+/* Testimonial page: questions or own words (Nov 30) */
+.kw-mode{gap:10px}
+.kw-form .kw-mode label{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--rule);border-radius:3px;background:var(--stone);transition:border-color .2s}
+.kw-form .kw-mode label:has(input:checked){border-color:var(--olive)}
+.kw-mode label span{display:grid;gap:2px;font-weight:600}
+.kw-mode label small{font-weight:400;color:var(--muted);font-size:14px}
+.kw-qs{display:grid;gap:18px}
+.kw-qs[hidden],.kw-own[hidden]{display:none}
+.kw-own{display:grid;gap:8px;padding-top:18px;border-top:1px solid var(--rule)}
+.kw-own > label{font:600 14px/1.3 var(--body)}
+@media (prefers-reduced-motion:reduce){.kw-form .kw-mode label{transition:none}}
+/* Testimonial page: AI writing (Nov 30) */
+.kw-writing{font:italic 400 17px/1.4 var(--display);color:var(--olive);margin:0}
+.kw-writing::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:kwdots 1.2s steps(4) infinite}
+@keyframes kwdots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.kw-card textarea:disabled{opacity:.45}
+.kw-again{justify-self:start;padding-left:0}
+[dir=rtl] .kw-again{justify-self:start;padding-right:0;padding-left:4px}
+[dir=rtl] .kw-writing{font-style:normal}
+@media (prefers-reduced-motion:reduce){.kw-writing::after{animation:none;content:"…"}}

@@ -63,7 +63,7 @@
       <h1>How was it working <em>with us?</em></h1>
       <p class="lede">Your words help the next buyer decide whether we’re the right team for them. It takes about five minutes.</p>
       <ul class="ticks">
-        <li>Answer only the questions you like. Short is fine.</li>
+        <li>Answer a few short questions, or write it in your own words. Short is fine.</li>
         <li>Tap a starter line if you’re not sure how to begin.</li>
         <li>Before you send it, you’ll see it written up and can change anything.</li>
         <li>Your full name is never shown.</li>
@@ -74,6 +74,11 @@
     <form class="form kw-form" id="kind-form" data-email="shira@shirasvei.com" data-endpoint="https://script.google.com/macros/s/AKfycbz5Ea0s0JKWF1822jSxRM5gI-UtUfRGwfJXa__Q98vJ4DYSV9tyhHLWNWcilp_OWZD6/exec" novalidate>
       <div class="kw-step" id="kw-step1">
       <span class="label">Your experience</span>
+      <fieldset class="kw-mode">
+        <legend>How would you like to write it?</legend>
+        <label><input type="radio" name="mode" value="questions" checked> <span>Answer a few short questions <small>We’ll put your answers together for you.</small></span></label>
+        <label><input type="radio" name="mode" value="own"> <span>Write it in my own words <small>Skip the questions and write it yourself.</small></span></label>
+      </fieldset>
       <fieldset class="kw-services">
         <legend>What did we work on together? <small>tick any</small></legend>
         <label><input type="checkbox" name="services" value="Floor plan changes"> Floor plan changes</label>
@@ -83,6 +88,7 @@
       <label><input type="checkbox" name="services" value="Furniture and accessories"> Furniture and accessories</label>
       <label><input type="checkbox" name="services" value="Renovation"> Renovation</label>
       </fieldset>
+      <div class="kw-qs">
 <div class="kw-q">
   <label for="t-before">What was going on when you reached out?</label>
   <p class="kw-hint" id="t-before-h">A deadline for changes, buying from abroad, a kitchen that didn’t work… a sentence or two is plenty.</p>
@@ -108,6 +114,12 @@
   <textarea id="t-friend" name="friend" rows="3" aria-describedby="t-friend-h"></textarea>
 </div>
 
+      </div>
+      <div class="kw-own" hidden>
+        <label for="t-own">Your testimonial</label>
+        <p class="kw-hint" id="t-own-h">A few sentences about working with us: what you needed, what we did, how it turned out.</p>
+        <textarea id="t-own" name="own" rows="6" aria-describedby="t-own-h"></textarea>
+      </div>
       <div class="row">
         <label for="t-name">Your name <small>for us only</small><input id="t-name" name="name" autocomplete="name" required></label>
         <label for="t-place">Where you live <small>city, state or country</small><input id="t-place" name="place" placeholder="e.g. New Jersey" required></label>
@@ -115,6 +127,7 @@
       <label for="t-email">Email <small>for us only</small><input id="t-email" name="email" type="email" autocomplete="email" required></label>
       <fieldset class="kw-show">
         <legend>How should we show it?</legend>
+        <label><input type="radio" name="show" value="first"> Your first name, last initial and where you live <small>e.g. “Rachel L., New Jersey”</small></label>
         <label><input type="radio" name="show" value="initials" checked> Your initials and where you live <small>e.g. “R. L., New Jersey”</small></label>
         <label><input type="radio" name="show" value="none"> No name, just where you live <small>e.g. “A client from New Jersey”</small></label>
       </fieldset>
@@ -127,11 +140,13 @@
         <span class="label">Your testimonial</span>
         <h2 class="kw-h" id="kw-h" tabindex="-1">Here is what your testimonial <em>will look like.</em></h2>
         <p class="kw-hint">We put your answers together. Change anything you like: add, cut or reword it.</p>
+        <p class="kw-writing" id="kw-writing" role="status" hidden>Writing your testimonial</p>
         <figure class="kw-card">
           <label class="kw-sr" for="t-final">Your testimonial</label>
           <textarea id="t-final" name="testimonial" rows="2" required></textarea>
           <figcaption>— <span id="kw-attr"></span></figcaption>
         </figure>
+        <button class="kw-back kw-again" type="button" id="kw-again" hidden>Write it differently</button>
         <label class="kw-ok"><input type="checkbox" name="consent" value="yes" required> You may use this testimonial on your website and in your materials. If you shorten it, you’ll check with me first.</label>
         <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
         <div class="actions">

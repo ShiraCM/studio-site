@@ -214,6 +214,13 @@ window.__sendInquiry = function (endpoint, data) {
   var KEYS = ['before', 'difference', 'result', 'friend'];
   var chips = function () { return Array.prototype.map.call(form.querySelectorAll('.kw-chip'), function (c) { return c.textContent.replace(/…\s*$/, '').trim(); }); };
 
+  // "Answer a few short questions" or "Write it in my own words"
+  var qs = form.querySelector('.kw-qs'), own = form.querySelector('.kw-own'), ownBox = document.getElementById('t-own');
+  var mode = function () { var m = form.querySelector('[name=mode]:checked'); return m ? m.value : 'questions'; };
+  form.querySelectorAll('[name=mode]').forEach(function (r) {
+    r.addEventListener('change', function () { qs.hidden = mode() === 'own'; own.hidden = mode() !== 'own'; });
+  });
+
   form.addEventListener('click', function (e) {
     var chip = e.target.closest('.kw-chip');
     if (!chip) return;
@@ -234,12 +241,17 @@ window.__sendInquiry = function (endpoint, data) {
   }
   function compose() {
     var st = chips(), v = new FormData(form);
+    if (mode() === 'own') return ownBox.value.trim();
     return KEYS.map(function (k) { return sentence(String(v.get(k) || ''), st); }).filter(Boolean).join(' ');
   }
   function attribution() {
     var v = new FormData(form), place = String(v.get('place') || '').trim();
     if (v.get('show') === 'none') return he() ? 'לקוחות מ' + place : 'A client from ' + place;
     var words = String(v.get('name') || '').trim().split(/\s+/).filter(Boolean);
+    if (v.get('show') === 'first' && words.length) {
+      var first = words[0].charAt(0).toUpperCase() + words[0].slice(1);
+      return first + (words.length > 1 ? ' ' + words[words.length - 1].charAt(0).toUpperCase() + '.' : '') + ', ' + place;
+    }
     var ini = (words.length > 1 ? [words[0], words[words.length - 1]] : words).map(function (w) { return w.charAt(0).toUpperCase() + '.'; }).join(' ');
     return ini + ', ' + place;
   }
@@ -257,17 +269,53 @@ window.__sendInquiry = function (endpoint, data) {
     for (var i = 0; i < need.length; i++) if (!need[i].reportValidity()) return;
     var text = compose();
     if (!text) {
-      s1.textContent = he() ? 'כתבו לפחות תשובה אחת, ואז נכין את ההמלצה.' : 'Write at least one answer, then we’ll put it together.';
-      form.querySelector('.kw-q textarea').focus();
+      if (mode() === 'own') {
+        s1.textContent = he() ? 'כתבו את ההמלצה שלכם, ואז נציג אותה.' : 'Write your testimonial, then we’ll show you how it looks.';
+        ownBox.focus();
+      } else {
+        s1.textContent = he() ? 'כתבו לפחות תשובה אחת, ואז נכין את ההמלצה.' : 'Write at least one answer, then we’ll put it together.';
+        form.querySelector('.kw-q textarea').focus();
+      }
       return;
     }
-    // keep their edits if they only went back to look; start again if the answers changed
-    if (text !== madeFrom || final.value === made) final.value = text;
-    made = final.value; madeFrom = text;
     attr.textContent = attribution();
+    // keep their edits if they only went back to look; write it again if the answers changed
+    if (text === madeFrom && final.value !== made) { show(2); fit(); return; }
+    madeFrom = text;
+    if (mode() === 'own') { final.value = made = text; again.hidden = true; show(2); fit(); return; }
     show(2);
-    fit();
+    write(false, text);
   });
+
+  // The AI writes the testimonial from their answers (Apps Script form=compose, Claude); if that isn't available
+  // (no key yet, daily cap, network), the answers joined together stand in, so the page always works.
+  var again = document.getElementById('kw-again'), writing = document.getElementById('kw-writing');
+  function answersData() {
+    var v = new FormData(form), d = { form: 'compose', services: v.getAll('services').join(', ') };
+    KEYS.forEach(function (k) {
+      var t = String(v.get(k) || '').trim();
+      d[k] = chips().indexOf(t.replace(/[,\s]+$/, '')) > -1 ? '' : t;   // a starter line left on its own says nothing
+    });
+    return d;
+  }
+  function write(isAgain, plain) {
+    var endpoint = form.getAttribute('data-endpoint');
+    var done = function (t, ai) {
+      writing.hidden = true; final.disabled = false; again.disabled = false;
+      final.value = made = t; again.hidden = !ai; fit();
+    };
+    if (!endpoint) { done(plain, false); return; }
+    writing.hidden = false; final.disabled = true; again.disabled = true;
+    if (!isAgain) final.value = '';
+    fit();
+    var d = answersData(); if (isAgain) d.again = '1';
+    var timer = new Promise(function (res, rej) { setTimeout(function () { rej(new Error('slow')); }, 30000); });
+    d.t = String(Date.now() - PAGE_T0); d.lang = document.documentElement.lang || 'en'; d.page = location.pathname;
+    Promise.race([fetch(endpoint, { method: 'POST', body: new URLSearchParams(d) }).then(function (r) { return r.json(); }), timer])
+      .then(function (j) { if (j && j.ok && j.text) done(j.text, true); else throw new Error('no text'); })
+      .catch(function () { done(isAgain ? final.value || plain : plain, false); });
+  }
+  again.addEventListener('click', function () { write(true, compose()); });
   // the box grows with the text, so the whole testimonial is always in view
   function fit() { final.style.height = 'auto'; final.style.height = (final.scrollHeight + 4) + 'px'; }
   final.addEventListener('input', fit);
@@ -281,7 +329,7 @@ window.__sendInquiry = function (endpoint, data) {
     var v = new FormData(form);
     var data = { form: 'testimonial', website: v.get('website') || '', services: v.getAll('services').join(', '),
       testimonial: final.value.trim(), attribution: attr.textContent,
-      show: v.get('show') === 'none' ? 'No name, just where they live' : 'Initials and where they live',
+      show: { none: 'No name, just where they live', first: 'First name, last initial and where they live' }[v.get('show')] || 'Initials and where they live',
       consent: v.get('consent') ? 'Yes' : '' };
     ['name', 'email', 'place'].concat(KEYS).forEach(function (k) { data[k] = String(v.get(k) || '').trim(); });
     var endpoint = form.getAttribute('data-endpoint'), btn = form.querySelector('button[type=submit]');
