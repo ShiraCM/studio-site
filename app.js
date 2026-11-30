@@ -202,3 +202,54 @@ window.__sendInquiry = function (endpoint, data) {
   }
   if (document.readyState === 'complete') fix(); else addEventListener('load', function () { setTimeout(fix, 30); });
 })();
+
+// Testimonial page (Nov 30): starter lines drop into the answer, then it's sent to the studio like the other forms.
+(function () {
+  var form = document.getElementById('kind-form');
+  if (!form) return;
+  form.addEventListener('click', function (e) {
+    var chip = e.target.closest('.kw-chip');
+    if (!chip) return;
+    var ta = chip.closest('.kw-q').querySelector('textarea');
+    // the visible (possibly translated) chip text without its trailing dots, plus a space to keep typing
+    var start = chip.textContent.replace(/…\s*$/, '').trim() + ' ';
+    ta.value = ta.value.trim() ? ta.value.replace(/\s*$/, ' ') + start : start;
+    ta.focus();
+    ta.setSelectionRange(ta.value.length, ta.value.length);
+  });
+  var status = document.getElementById('kw-status');
+  var he = function () { return document.documentElement.lang === 'he'; };
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    var v = new FormData(form);
+    var said = ['before', 'difference', 'result', 'friend'].some(function (k) { return String(v.get(k) || '').trim(); });
+    if (!said) {
+      status.textContent = he() ? 'כתבו לפחות תשובה אחת, ואפשר לשלוח.' : 'Write at least one answer, then send.';
+      form.querySelector('textarea').focus();
+      return;
+    }
+    var data = { form: 'testimonial', website: v.get('website') || '', services: v.getAll('services').join(', '),
+      show: v.get('show') || '', consent: v.get('consent') ? 'Yes, after seeing the final wording' : '' };
+    ['name', 'email', 'place', 'before', 'difference', 'result', 'friend'].forEach(function (k) { data[k] = String(v.get(k) || '').trim(); });
+    var endpoint = form.getAttribute('data-endpoint'), btn = form.querySelector('button[type=submit]');
+    var done = function () {
+      form.innerHTML = he()
+        ? '<div class="kw-done"><h2>תודה רבה.</h2><p>המילים שלכם בדרך אלינו. נשלח לכם את הנוסח הסופי לפני שנשתמש בו.</p></div>'
+        : '<div class="kw-done"><h2>Thank you.</h2><p>Your words are on their way to us. We’ll send you the final wording before we use it anywhere.</p></div>';
+      form.scrollIntoView({ block: 'start' });
+    };
+    var mail = function () {
+      var lines = ['Testimonial from ' + data.name + ' (' + data.place + ')', '', 'Worked on: ' + data.services, '',
+        'Before: ' + data.before, 'What made the difference: ' + data.difference, 'The result: ' + data.result, 'To a friend: ' + data.friend,
+        '', 'Show as: ' + data.show, 'Permission: ' + data.consent];
+      location.href = 'mailto:' + form.getAttribute('data-email') + '?subject=' + encodeURIComponent('Testimonial from ' + data.name) + '&body=' + encodeURIComponent(lines.join('\n'));
+    };
+    if (!endpoint || form.dataset.failed) { mail(); return; }
+    btn.disabled = true; status.textContent = he() ? 'שולחים…' : 'Sending…';
+    window.__sendInquiry(endpoint, data).then(done, function () {
+      form.dataset.failed = '1'; btn.disabled = false;
+      status.textContent = he() ? 'לא הצלחנו לשלוח כרגע. לחצו שוב כדי לשלוח מתוכנת המייל שלכם.' : 'We couldn’t send it just now. Press Send my words again to send it from your email app instead.';
+    });
+  });
+})();

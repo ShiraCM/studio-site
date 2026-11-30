@@ -1734,7 +1734,7 @@ html[dir="rtl"] .intro .feature-niche{border:0;padding:0}
 html[lang="he"] .intro .feature-tag,html[lang="he"] .show-cap em,html[lang="he"] .intro em{font-style:normal}
 
 /* Forms send straight to the studio (Nov 29): spam trap hidden from people, name and email boxes in the packages bar */
-.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none}
 .ofields{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
 .ofields[hidden]{display:none}
 .ofields label{display:grid;gap:6px;font:600 13px/1.3 var(--body);letter-spacing:.02em}
@@ -1789,3 +1789,30 @@ header.top .brand-mark{color:var(--olive);height:136px;opacity:.22;overflow:visi
 @media (min-width:1000px) and (prefers-reduced-motion:reduce){
   .top .wrap,header.top .brand-mark,header.top .brand-word,header.top .brand-sub{transition:none}
 }
+
+/* Testimonial page (Nov 30): guided questions with tap-in starter lines */
+.kw .ticks{margin-top:22px}
+.kw-thanks{margin-top:28px;color:var(--muted);font-style:italic;font-family:var(--display);font-size:20px}
+.kw-sig{margin-top:2px}
+.kw-form fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+.kw-form legend{font:600 14px/1.3 var(--body);padding:0;margin-bottom:10px}
+.kw-form legend small,.kw-show label small{font-weight:400;color:var(--muted)}
+.kw-services{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kw-form fieldset label,.form label.kw-ok{display:flex;gap:10px;align-items:flex-start;font:400 15px/1.45 var(--body);min-height:28px;cursor:pointer}
+.kw-show label{flex-wrap:wrap;column-gap:10px;row-gap:0}
+.kw-show label small{flex-basis:100%;padding-left:28px;font-size:13px}
+.kw-form input[type=checkbox],.kw-form input[type=radio]{width:18px;height:18px;padding:0;margin:2px 0 0;flex:none;accent-color:var(--olive)}
+.kw-q{display:grid;gap:8px;padding-top:18px;border-top:1px solid var(--rule)}
+.kw-hint{font-size:14px;line-height:1.45;color:var(--muted);margin:-2px 0 0}
+.kw-chips{display:flex;flex-wrap:wrap;gap:8px}
+.kw-chip{font:400 14px/1.2 var(--body);color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:2px;padding:10px 12px;min-height:44px;cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+.kw-chip:hover{border-color:var(--olive);background:color-mix(in srgb,var(--olive) 6%,transparent)}
+.kw-chip:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+.form label.kw-ok{padding:16px;background:var(--stone);border:1px solid var(--rule);border-radius:3px}
+@media (min-width:901px){.kw .phero-copy{position:sticky;top:180px}}
+.kw-done{display:grid;gap:12px;padding:8px 0}
+.kw-done h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,36px);line-height:1.15}
+@media (prefers-reduced-motion:reduce){.kw-chip{transition:none}}
+[dir=rtl] .kw-show label small{padding-left:0;padding-right:28px}
+[dir=rtl] .kw-chip{text-align:right}
+[dir=rtl] .kw-thanks{font-style:normal}
