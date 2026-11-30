@@ -203,53 +203,103 @@ window.__sendInquiry = function (endpoint, data) {
   if (document.readyState === 'complete') fix(); else addEventListener('load', function () { setTimeout(fix, 30); });
 })();
 
-// Testimonial page (Nov 30): starter lines drop into the answer, then it's sent to the studio like the other forms.
+// Testimonial page (Nov 30): answer guided questions (starter lines drop in), press "See my testimonial" to get them
+// written up as one paragraph with its attribution, edit it, then send it to the studio like the other forms.
 (function () {
   var form = document.getElementById('kind-form');
   if (!form) return;
+  var step1 = document.getElementById('kw-step1'), step2 = document.getElementById('kw-step2');
+  var final = document.getElementById('t-final'), attr = document.getElementById('kw-attr');
+  var he = function () { return document.documentElement.lang === 'he'; };
+  var KEYS = ['before', 'difference', 'result', 'friend'];
+  var chips = function () { return Array.prototype.map.call(form.querySelectorAll('.kw-chip'), function (c) { return c.textContent.replace(/…\s*$/, '').trim(); }); };
+
   form.addEventListener('click', function (e) {
     var chip = e.target.closest('.kw-chip');
     if (!chip) return;
     var ta = chip.closest('.kw-q').querySelector('textarea');
-    // the visible (possibly translated) chip text without its trailing dots, plus a space to keep typing
     var start = chip.textContent.replace(/…\s*$/, '').trim() + ' ';
     ta.value = ta.value.trim() ? ta.value.replace(/\s*$/, ' ') + start : start;
     ta.focus();
     ta.setSelectionRange(ta.value.length, ta.value.length);
   });
-  var status = document.getElementById('kw-status');
-  var he = function () { return document.documentElement.lang === 'he'; };
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    var v = new FormData(form);
-    var said = ['before', 'difference', 'result', 'friend'].some(function (k) { return String(v.get(k) || '').trim(); });
-    if (!said) {
-      status.textContent = he() ? 'כתבו לפחות תשובה אחת, ואפשר לשלוח.' : 'Write at least one answer, then send.';
-      form.querySelector('textarea').focus();
+
+  // one answer → a clean sentence: drop a starter line left on its own, capital first letter, end with a full stop
+  function sentence(t, starters) {
+    t = t.replace(/\s+/g, ' ').trim();
+    if (!t || starters.indexOf(t.replace(/[,\s]+$/, '')) > -1 || starters.indexOf(t) > -1) return '';
+    t = t.replace(/[,;:\s]+$/, '');
+    t = t.charAt(0).toUpperCase() + t.slice(1);
+    return /[.!?״"”)]$/.test(t) ? t : t + '.';
+  }
+  function compose() {
+    var st = chips(), v = new FormData(form);
+    return KEYS.map(function (k) { return sentence(String(v.get(k) || ''), st); }).filter(Boolean).join(' ');
+  }
+  function attribution() {
+    var v = new FormData(form), place = String(v.get('place') || '').trim();
+    if (v.get('show') === 'none') return he() ? 'לקוחות מ' + place : 'A client from ' + place;
+    var words = String(v.get('name') || '').trim().split(/\s+/).filter(Boolean);
+    var ini = (words.length > 1 ? [words[0], words[words.length - 1]] : words).map(function (w) { return w.charAt(0).toUpperCase() + '.'; }).join(' ');
+    return ini + ', ' + place;
+  }
+  var made = '', madeFrom = '';
+  function show(n) {
+    step1.hidden = n !== 1; step2.hidden = n !== 2;
+    var target = n === 2 ? document.getElementById('kw-h') : form;
+    target.scrollIntoView({ block: 'start' });
+    if (n === 2) document.getElementById('kw-h').focus({ preventScroll: true });
+  }
+  document.getElementById('kw-make').addEventListener('click', function () {
+    var s1 = document.getElementById('kw-status1');
+    s1.textContent = '';
+    var need = ['t-name', 't-place', 't-email'].map(function (id) { return document.getElementById(id); });
+    for (var i = 0; i < need.length; i++) if (!need[i].reportValidity()) return;
+    var text = compose();
+    if (!text) {
+      s1.textContent = he() ? 'כתבו לפחות תשובה אחת, ואז נכין את ההמלצה.' : 'Write at least one answer, then we’ll put it together.';
+      form.querySelector('.kw-q textarea').focus();
       return;
     }
+    // keep their edits if they only went back to look; start again if the answers changed
+    if (text !== madeFrom || final.value === made) final.value = text;
+    made = final.value; madeFrom = text;
+    attr.textContent = attribution();
+    show(2);
+    fit();
+  });
+  // the box grows with the text, so the whole testimonial is always in view
+  function fit() { final.style.height = 'auto'; final.style.height = (final.scrollHeight + 4) + 'px'; }
+  final.addEventListener('input', fit);
+  document.getElementById('kw-back').addEventListener('click', function () { show(1); });
+
+  var status = document.getElementById('kw-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (step2.hidden) { document.getElementById('kw-make').click(); return; }
+    if (!final.reportValidity() || !form.querySelector('[name=consent]').reportValidity()) return;
+    var v = new FormData(form);
     var data = { form: 'testimonial', website: v.get('website') || '', services: v.getAll('services').join(', '),
-      show: v.get('show') || '', consent: v.get('consent') ? 'Yes, after seeing the final wording' : '' };
-    ['name', 'email', 'place', 'before', 'difference', 'result', 'friend'].forEach(function (k) { data[k] = String(v.get(k) || '').trim(); });
+      testimonial: final.value.trim(), attribution: attr.textContent,
+      show: v.get('show') === 'none' ? 'No name, just where they live' : 'Initials and where they live',
+      consent: v.get('consent') ? 'Yes' : '' };
+    ['name', 'email', 'place'].concat(KEYS).forEach(function (k) { data[k] = String(v.get(k) || '').trim(); });
     var endpoint = form.getAttribute('data-endpoint'), btn = form.querySelector('button[type=submit]');
     var done = function () {
       form.innerHTML = he()
-        ? '<div class="kw-done"><h2>תודה רבה.</h2><p>המילים שלכם בדרך אלינו. נשלח לכם את הנוסח הסופי לפני שנשתמש בו.</p></div>'
-        : '<div class="kw-done"><h2>Thank you.</h2><p>Your words are on their way to us. We’ll send you the final wording before we use it anywhere.</p></div>';
+        ? '<div class="kw-done"><h2>תודה רבה.</h2><p>ההמלצה שלכם בדרך אליי. אם אקצר אותה, אבדוק איתכם קודם.</p></div>'
+        : '<div class="kw-done"><h2>Thank you.</h2><p>Your testimonial is on its way to me. If I shorten it, I’ll check with you first.</p></div>';
       form.scrollIntoView({ block: 'start' });
     };
     var mail = function () {
-      var lines = ['Testimonial from ' + data.name + ' (' + data.place + ')', '', 'Worked on: ' + data.services, '',
-        'Before: ' + data.before, 'What made the difference: ' + data.difference, 'The result: ' + data.result, 'To a friend: ' + data.friend,
-        '', 'Show as: ' + data.show, 'Permission: ' + data.consent];
+      var lines = ['Testimonial from ' + data.name, '', '“' + data.testimonial + '”', '— ' + data.attribution, '', 'Worked on: ' + data.services, 'Permission: ' + data.consent];
       location.href = 'mailto:' + form.getAttribute('data-email') + '?subject=' + encodeURIComponent('Testimonial from ' + data.name) + '&body=' + encodeURIComponent(lines.join('\n'));
     };
     if (!endpoint || form.dataset.failed) { mail(); return; }
     btn.disabled = true; status.textContent = he() ? 'שולחים…' : 'Sending…';
     window.__sendInquiry(endpoint, data).then(done, function () {
       form.dataset.failed = '1'; btn.disabled = false;
-      status.textContent = he() ? 'לא הצלחנו לשלוח כרגע. לחצו שוב כדי לשלוח מתוכנת המייל שלכם.' : 'We couldn’t send it just now. Press Send my words again to send it from your email app instead.';
+      status.textContent = he() ? 'לא הצלחנו לשלוח כרגע. לחצו שוב כדי לשלוח מתוכנת המייל שלכם.' : 'We couldn’t send it just now. Press Send it to Shira again to send it from your email app instead.';
     });
   });
 })();

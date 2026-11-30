@@ -65,13 +65,14 @@
       <ul class="ticks">
         <li>Answer only the questions you like. Short is fine.</li>
         <li>Tap a starter line if you’re not sure how to begin.</li>
-        <li>We’ll send you the final wording before anything is published.</li>
+        <li>Before you send it, you’ll see it written up and can change anything.</li>
         <li>Your full name is never shown.</li>
       </ul>
       <p class="kw-thanks">Thank you for taking the time.</p>
       <p class="about-sign kw-sig" lang="en">Shira Svei</p>
     </div>
     <form class="form kw-form" id="kind-form" data-email="shira@shirasvei.com" data-endpoint="https://script.google.com/macros/s/AKfycbz5Ea0s0JKWF1822jSxRM5gI-UtUfRGwfJXa__Q98vJ4DYSV9tyhHLWNWcilp_OWZD6/exec" novalidate>
+      <div class="kw-step" id="kw-step1">
       <span class="label">Your experience</span>
       <fieldset class="kw-services">
         <legend>What did we work on together? <small>tick any</small></legend>
@@ -111,16 +112,32 @@
         <label for="t-name">Your name <small>for us only</small><input id="t-name" name="name" autocomplete="name" required></label>
         <label for="t-place">Where you live <small>city, state or country</small><input id="t-place" name="place" placeholder="e.g. New Jersey" required></label>
       </div>
-      <label for="t-email">Email <small>so we can send you the final wording</small><input id="t-email" name="email" type="email" autocomplete="email" required></label>
+      <label for="t-email">Email <small>for us only</small><input id="t-email" name="email" type="email" autocomplete="email" required></label>
       <fieldset class="kw-show">
         <legend>How should we show it?</legend>
-        <label><input type="radio" name="show" value="Initials and where they live" checked> Your initials and where you live <small>e.g. “R. L., New Jersey”</small></label>
-        <label><input type="radio" name="show" value="No name, just where they live"> No name, just where you live <small>e.g. “A buyer from New Jersey”</small></label>
+        <label><input type="radio" name="show" value="initials" checked> Your initials and where you live <small>e.g. “R. L., New Jersey”</small></label>
+        <label><input type="radio" name="show" value="none"> No name, just where you live <small>e.g. “A client from New Jersey”</small></label>
       </fieldset>
-      <label class="kw-ok"><input type="checkbox" name="consent" value="yes" required> You may use my words on your website and in your materials, once I’ve seen the final wording.</label>
-      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <div class="actions">
-        <button class="btn btn-primary" type="submit">Send my words</button>
+        <button class="btn btn-primary" type="button" id="kw-make">See my testimonial</button>
+        <output id="kw-status1" aria-live="polite"></output>
+      </div>
+      </div>
+      <div class="kw-step" id="kw-step2" hidden>
+        <span class="label">Your testimonial</span>
+        <h2 class="kw-h" id="kw-h" tabindex="-1">Here is what your testimonial <em>will look like.</em></h2>
+        <p class="kw-hint">We put your answers together. Change anything you like: add, cut or reword it.</p>
+        <figure class="kw-card">
+          <label class="kw-sr" for="t-final">Your testimonial</label>
+          <textarea id="t-final" name="testimonial" rows="2" required></textarea>
+          <figcaption>— <span id="kw-attr"></span></figcaption>
+        </figure>
+        <label class="kw-ok"><input type="checkbox" name="consent" value="yes" required> You may use this testimonial on your website and in your materials. If you shorten it, you’ll check with me first.</label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Send it to Shira</button>
+          <button class="kw-back" type="button" id="kw-back">← Back to the questions</button>
+        </div>
         <output id="kw-status" aria-live="polite"></output>
       </div>
     </form>

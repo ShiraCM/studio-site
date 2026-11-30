@@ -1816,3 +1816,18 @@ header.top .brand-mark{color:var(--olive);height:136px;opacity:.22;overflow:visi
 [dir=rtl] .kw-show label small{padding-left:0;padding-right:28px}
 [dir=rtl] .kw-chip{text-align:right}
 [dir=rtl] .kw-thanks{font-style:normal}
+/* Testimonial page, step 2 (Nov 30): their testimonial written up, editable, before sending */
+.kw-step{display:grid;gap:18px}
+.kw-step[hidden]{display:none}
+.kw-h{font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.12;margin:0;scroll-margin-top:120px}
+.kw-h:focus{outline:none}
+.kw-card{margin:0;padding:clamp(22px,3vw,34px);background:var(--stone);border:1px solid var(--rule);border-radius:3px;display:grid;gap:14px}
+.kw-card textarea{font:400 clamp(19px,1.7vw,22px)/1.5 var(--display);color:var(--ink);background:transparent;border:0;border-left:2px solid var(--olive);border-radius:0;padding:4px 0 4px 18px;resize:none;min-height:120px;overflow:hidden}
+.kw-card textarea:focus{outline:2px solid var(--olive);outline-offset:6px;border-color:var(--olive)}
+.kw-card figcaption{font:600 13px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-left:20px}
+.kw-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kw-back{font:400 15px/1 var(--body);color:var(--ink);background:none;border:0;padding:12px 4px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.kw-back:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+.kw-form{scroll-margin-top:120px}
+[dir=rtl] .kw-card textarea{border-left:0;border-right:2px solid var(--olive);padding:4px 18px 4px 0}
+[dir=rtl] .kw-card figcaption{padding-left:0;padding-right:20px}
