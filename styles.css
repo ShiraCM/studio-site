@@ -1822,7 +1822,7 @@ header.top .brand-mark{color:var(--olive);height:136px;opacity:.22;overflow:visi
 .kw-h{font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.12;margin:0;scroll-margin-top:120px}
 .kw-h:focus{outline:none}
 .kw-card{margin:0;padding:clamp(22px,3vw,34px);background:var(--stone);border:1px solid var(--rule);border-radius:3px;display:grid;gap:14px}
-.kw-card textarea{font:400 clamp(19px,1.7vw,22px)/1.5 var(--display);color:var(--ink);background:transparent;border:0;border-left:2px solid var(--olive);border-radius:0;padding:4px 0 4px 18px;resize:none;min-height:120px;overflow:hidden}
+.kw-card textarea{font:400 clamp(19px,1.7vw,22px)/1.5 var(--display);color:var(--ink);background:transparent;border:0;border-left:2px solid var(--olive);border-radius:0;padding:4px 0 4px 18px;resize:none;min-height:64px;overflow:hidden}
 .kw-card textarea:focus{outline:2px solid var(--olive);outline-offset:6px;border-color:var(--olive)}
 .kw-card figcaption{font:600 13px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-left:20px}
 .kw-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -1847,7 +1847,15 @@ header.top .brand-mark{color:var(--olive);height:136px;opacity:.22;overflow:visi
 .kw-writing::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:kwdots 1.2s steps(4) infinite}
 @keyframes kwdots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 .kw-card textarea:disabled{opacity:.45}
-.kw-again{justify-self:start;padding-left:0}
-[dir=rtl] .kw-again{justify-self:start;padding-right:0;padding-left:4px}
 [dir=rtl] .kw-writing{font-style:normal}
 @media (prefers-reduced-motion:reduce){.kw-writing::after{animation:none;content:"…"}}
+/* Testimonial page: AI note (Nov 30) */
+.kw-ai{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.kw-ai[hidden]{display:none}
+.kw-ai p{margin:0;flex:1 1 240px;font-size:14px;line-height:1.45;color:var(--muted)}
+.kw-form .kw-again{display:inline-flex;align-items:center;gap:8px;font:500 14px/1 var(--body);color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:2px;padding:0 14px;min-height:44px;cursor:pointer;text-decoration:none;transition:border-color .2s,background .2s}
+.kw-form .kw-again:hover{border-color:var(--olive);background:color-mix(in srgb,var(--olive) 6%,transparent)}
+.kw-form .kw-again:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+.kw-form .kw-again:disabled{opacity:.5;cursor:default}
+.kw-spark{color:var(--olive);font-size:13px}
+@media (prefers-reduced-motion:reduce){.kw-form .kw-again{transition:none}}

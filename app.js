@@ -282,14 +282,14 @@ window.__sendInquiry = function (endpoint, data) {
     // keep their edits if they only went back to look; write it again if the answers changed
     if (text === madeFrom && final.value !== made) { show(2); fit(); return; }
     madeFrom = text;
-    if (mode() === 'own') { final.value = made = text; again.hidden = true; show(2); fit(); return; }
+    if (mode() === 'own') { final.value = made = text; aiNote.hidden = true; show(2); fit(); return; }
     show(2);
     write(false, text);
   });
 
   // The AI writes the testimonial from their answers (Apps Script form=compose, Claude); if that isn't available
   // (no key yet, daily cap, network), the answers joined together stand in, so the page always works.
-  var again = document.getElementById('kw-again'), writing = document.getElementById('kw-writing');
+  var again = document.getElementById('kw-again'), aiNote = document.getElementById('kw-ai'), writing = document.getElementById('kw-writing');
   function answersData() {
     var v = new FormData(form), d = { form: 'compose', services: v.getAll('services').join(', ') };
     KEYS.forEach(function (k) {
@@ -302,7 +302,7 @@ window.__sendInquiry = function (endpoint, data) {
     var endpoint = form.getAttribute('data-endpoint');
     var done = function (t, ai) {
       writing.hidden = true; final.disabled = false; again.disabled = false;
-      final.value = made = t; again.hidden = !ai; fit();
+      final.value = made = t; aiNote.hidden = !ai; fit();
     };
     if (!endpoint) { done(plain, false); return; }
     writing.hidden = false; final.disabled = true; again.disabled = true;
@@ -319,6 +319,7 @@ window.__sendInquiry = function (endpoint, data) {
   // the box grows with the text, so the whole testimonial is always in view
   function fit() { final.style.height = 'auto'; final.style.height = (final.scrollHeight + 4) + 'px'; }
   final.addEventListener('input', fit);
+  window.addEventListener('resize', function () { if (!step2.hidden) fit(); });
   document.getElementById('kw-back').addEventListener('click', function () { show(1); });
 
   var status = document.getElementById('kw-status');
