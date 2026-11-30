@@ -1809,7 +1809,12 @@ header.top .brand-mark{color:var(--olive);height:136px;opacity:.22;overflow:visi
 .kw-chip:hover{border-color:var(--olive);background:color-mix(in srgb,var(--olive) 6%,transparent)}
 .kw-chip:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
 .form label.kw-ok{padding:16px;background:var(--stone);border:1px solid var(--rule);border-radius:3px}
-@media (min-width:901px){.kw .phero-copy{position:sticky;top:180px}}
+/* Testimonial page: instructions first, the form underneath (owner: the left column "gets stuck") */
+.kw .wrap.two{grid-template-columns:1fr;max-width:860px;gap:clamp(28px,4vw,44px)}
+@media (min-width:901px){
+  .kw .ticks{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}
+  .kw-thanks{margin-top:22px}
+}
 .kw-done{display:grid;gap:12px;padding:8px 0}
 .kw-done h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,36px);line-height:1.15}
 @media (prefers-reduced-motion:reduce){.kw-chip{transition:none}}
