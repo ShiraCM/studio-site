@@ -1883,3 +1883,6 @@ header.top .brand-mark{color:var(--olive);height:136px;opacity:.22;overflow:visi
 html[dir="rtl"] .tm-pull{text-indent:0}
 html[dir="rtl"] .tm-by{font-style:normal}
 html[dir="rtl"] .tm-pull{font-size:clamp(26px,3.6vw,40px);line-height:1.3}
+.tm-pull em{font-style:italic;color:var(--olive)}
+html[dir="rtl"] .tm-pull em{font-style:normal}
+.tm-note{margin:clamp(28px,4vw,40px) 0 0;font-size:13px;line-height:1.6;color:var(--muted);text-align:center}
