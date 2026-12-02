@@ -218,6 +218,51 @@
   </div>
 </section>
 
+<section class="qrot" aria-roledescription="carousel" aria-label="Kind words from clients">
+  <div class="wrap">
+    <span class="label">Kind words</span>
+    <div class="qr-stage">
+      <figure class="qr-slide is-on" role="group" aria-roledescription="slide" aria-label="1 of 3">
+        <blockquote><p class="qr-q">“Within three minutes of looking at the layout over the phone, she had <em>a brilliant idea of how to transform each space</em>.”</p></blockquote>
+        <figcaption class="qr-by">— Rochel B., Jerusalem</figcaption>
+      </figure>
+      <figure class="qr-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+        <blockquote><p class="qr-q">“If you’re buying on paper, hire Shira <em>as early in the process as possible</em>—I don’t think you’ll find anyone more qualified to help you navigate it.”</p></blockquote>
+        <figcaption class="qr-by">— Eli B., New York</figcaption>
+      </figure>
+      <figure class="qr-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+        <blockquote><p class="qr-q">“The best part of the apartment is the <em>‘private wing’</em> she created for my guests.”</p></blockquote>
+        <figcaption class="qr-by">— Shoshy D., Baltimore</figcaption>
+      </figure>
+    </div>
+    <div class="qr-foot">
+      <div class="qr-dots"><button type="button" class="qr-dot" aria-label="Show testimonial 1" aria-current="true"><span></span></button><button type="button" class="qr-dot" aria-label="Show testimonial 2"><span></span></button><button type="button" class="qr-dot" aria-label="Show testimonial 3"><span></span></button></div>
+      <a class="qr-more" href="testimonials.html">Read their full stories →</a>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var root = document.currentScript.parentNode, slides = root.querySelectorAll('.qr-slide'), dots = root.querySelectorAll('.qr-dot');
+    var n = 0, timer = null, paused = false, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(k) {
+      n = (k + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle('is-on', i === n); if (i === n) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
+      dots.forEach(function (d, i) { if (i === n) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    }
+    function start() { if (still || paused) return; clearInterval(timer); timer = setInterval(function () { go(n + 1); }, 7000); }
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { go(i); start(); }); });
+    ['mouseenter', 'focusin'].forEach(function (e) { root.addEventListener(e, function () { paused = true; clearInterval(timer); }); });
+    ['mouseleave', 'focusout'].forEach(function (e) { root.addEventListener(e, function () { paused = false; start(); }); });
+    // swipe on phones
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { go(n + ((dx < 0) !== (document.documentElement.dir === 'rtl') ? 1 : -1)); start(); } });
+    start();
+  })();
+  </script>
+</section>
+
   <section class="close" id="talk" aria-labelledby="close-h">
     <div class="wrap">
       <div class="close-grid">

@@ -1886,3 +1886,22 @@ html[dir="rtl"] .tm-pull{font-size:clamp(26px,3.6vw,40px);line-height:1.3}
 .tm-pull em{font-style:italic;color:var(--olive)}
 html[dir="rtl"] .tm-pull em{font-style:normal}
 .tm-note{margin:clamp(28px,4vw,40px) 0 0;font-size:13px;line-height:1.6;color:var(--muted);text-align:center}
+/* ===== Home: rotating quotes (Dec 2) ===== */
+.qrot{padding-block:clamp(64px,9vw,120px);border-top:1px solid var(--rule)}
+.qrot .wrap{max-width:900px;text-align:center}
+.qr-stage{display:grid;margin-top:clamp(18px,2.5vw,28px)}
+.qr-slide{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+.qr-slide.is-on{opacity:1;visibility:visible;transition:opacity .9s ease,visibility 0s}
+.qr-slide blockquote{margin:0}
+.qr-q{margin:0 auto;max-width:28ch;font:400 clamp(28px,3.8vw,44px)/1.15 var(--display);letter-spacing:-.01em;text-wrap:balance;color:var(--ink)}
+.qr-q em{font-style:italic;color:var(--olive)}
+.qr-by{margin-top:22px;font:400 20px/1.3 var(--display);font-style:italic;color:var(--muted)}
+.qr-foot{margin-top:clamp(24px,3vw,34px);display:flex;flex-direction:column;align-items:center;gap:10px}
+.qr-dots{display:flex;gap:0}
+.qr-dot{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.qr-dot span{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--olive);transition:background .3s}
+.qr-dot[aria-current] span{background:var(--olive)}
+.qr-dot:focus-visible{outline:2px solid var(--olive);outline-offset:-6px;border-radius:50%}
+.qr-more{font:600 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--olive);text-decoration:none;border-bottom:1px solid currentColor;padding:12px 0 4px}
+html[dir="rtl"] .qr-q em,html[dir="rtl"] .qr-by{font-style:normal}
+@media (prefers-reduced-motion:reduce){.qr-slide,.qr-slide.is-on{transition:none}}
