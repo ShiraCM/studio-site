@@ -1905,3 +1905,5 @@ html[dir="rtl"] .tm-pull em{font-style:normal}
 .qr-more{font:600 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--olive);text-decoration:none;border-bottom:1px solid currentColor;padding:12px 0 4px}
 html[dir="rtl"] .qr-q em,html[dir="rtl"] .qr-by{font-style:normal}
 @media (prefers-reduced-motion:reduce){.qr-slide,.qr-slide.is-on{transition:none}}
+.tm-contact{display:inline-block;margin-inline-start:16px;padding:12px 0 4px;font:600 12px/1 var(--body);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);text-decoration:none;border-bottom:1px solid currentColor;vertical-align:baseline;padding:18px 0 13px}
+@media (max-width:560px){.tm-contact{display:table;margin:6px 0 0}}
