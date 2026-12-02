@@ -1866,3 +1866,20 @@ header.top .brand-mark{color:var(--olive);height:136px;opacity:.22;overflow:visi
 @media (prefers-reduced-motion:reduce){.kw-form .kw-again{transition:none}}
 /* testimonial: Send waits while the AI is writing (Nov 30) */
 .kw-form button[type=submit]:disabled{opacity:.45;cursor:wait}
+/* ===== Testimonials page (Dec 2) ===== */
+.tm-hero .wrap{max-width:900px}
+.tm-hero .lede{max-width:46ch;color:var(--muted)}
+.tm{padding-block:0 clamp(56px,8vw,104px)}
+.tm .wrap{max-width:900px}
+.tm-card{margin:0;background:var(--sheet);border:1px solid var(--rule);border-radius:2px;padding:clamp(28px,5vw,64px) clamp(22px,6vw,72px)}
+.tm-card + .tm-card{margin-top:clamp(28px,4vw,44px)}
+.tm-tags{text-wrap:balance;margin:0 0 clamp(22px,3vw,30px);font:600 11px/1.7 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--olive)}
+.tm-card blockquote{margin:0}
+.tm-pull{margin:0;font:400 clamp(30px,4.2vw,46px)/1.12 var(--display);letter-spacing:-.01em;color:var(--ink);text-wrap:balance;text-indent:-.4em}
+.tm-body{margin-top:clamp(26px,3.5vw,38px);padding-top:clamp(26px,3.5vw,38px);border-top:1px solid var(--rule);max-width:64ch}
+.tm-body p{margin:0 0 1.05em;font-size:17px;line-height:1.7;color:var(--ink)}
+.tm-body p:last-child{margin-bottom:0}
+.tm-by{margin-top:clamp(24px,3vw,32px);font:400 22px/1.3 var(--display);font-style:italic;color:var(--olive)}
+html[dir="rtl"] .tm-pull{text-indent:0}
+html[dir="rtl"] .tm-by{font-style:normal}
+html[dir="rtl"] .tm-pull{font-size:clamp(26px,3.6vw,40px);line-height:1.3}
