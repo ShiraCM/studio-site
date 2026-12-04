@@ -248,12 +248,41 @@ window.__sendInquiry = function (endpoint, data) {
     var v = new FormData(form), place = String(v.get('place') || '').trim();
     if (v.get('show') === 'none') return he() ? 'לקוחות מ' + place : 'A client from ' + place;
     var words = String(v.get('name') || '').trim().split(/\s+/).filter(Boolean);
+    if (v.get('show') === 'full' && words.length) return words.map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ') + ', ' + place;
     if (v.get('show') === 'first' && words.length) {
       var first = words[0].charAt(0).toUpperCase() + words[0].slice(1);
       return first + (words.length > 1 ? ' ' + words[words.length - 1].charAt(0).toUpperCase() + '.' : '') + ', ' + place;
     }
     var ini = (words.length > 1 ? [words[0], words[words.length - 1]] : words).map(function (w) { return w.charAt(0).toUpperCase() + '.'; }).join(' ');
     return ini + ', ' + place;
+  }
+  // "May we add a link so other buyers can contact you?" (Dec 4): email or WhatsApp, typed in the box that appears
+  var linkBox = document.getElementById('t-link'), linkWrap = form.querySelector('.kw-linkto'), linkLabel = document.getElementById('t-link-l');
+  var linkShow = document.getElementById('kw-linkshow'), emailBox = document.getElementById('t-email');
+  var linkKind = function () { var r = form.querySelector('[name=link]:checked'); return r ? r.value : 'none'; };
+  function setLink() {
+    var k = linkKind();
+    linkWrap.hidden = k === 'none'; linkBox.required = k !== 'none';
+    if (k === 'email') {
+      linkBox.type = 'email'; linkBox.autocomplete = 'email'; linkBox.placeholder = '';
+      linkLabel.textContent = he() ? 'כתובת המייל לקישור' : 'Email to link to';
+      if (!linkBox.value.trim() || linkBox.dataset.kind === 'whatsapp') linkBox.value = emailBox.value.trim();
+    } else if (k === 'whatsapp') {
+      linkBox.type = 'tel'; linkBox.autocomplete = 'tel'; linkBox.placeholder = he() ? 'למשל 052-123-4567' : 'e.g. +1 917 555 0123';
+      linkLabel.textContent = he() ? 'מספר הוואטסאפ לקישור' : 'WhatsApp number to link to';
+      if (linkBox.dataset.kind === 'email') linkBox.value = '';
+    }
+    linkBox.dataset.kind = k;
+  }
+  form.querySelectorAll('[name=link]').forEach(function (r) { r.addEventListener('change', setLink); });
+  // what the link under their testimonial will say, e.g. "Email Rachel →"
+  function linkText() {
+    var k = linkKind(); if (k === 'none') return '';
+    var v = new FormData(form), first = String(v.get('name') || '').trim().split(/\s+/)[0] || '';
+    var named = (v.get('show') === 'full' || v.get('show') === 'first') && first;
+    first = first.charAt(0).toUpperCase() + first.slice(1);
+    if (he()) return (k === 'email' ? (named ? 'לכתוב ל' + first + ' במייל' : 'לכתוב במייל') : (named ? 'לכתוב ל' + first + ' בוואטסאפ' : 'לכתוב בוואטסאפ')) + ' ←';
+    return (k === 'email' ? (named ? 'Email ' + first : 'Send an email') : (named ? 'WhatsApp ' + first : 'Message on WhatsApp')) + ' →';
   }
   var made = '', madeFrom = '';
   function show(n) {
@@ -265,7 +294,7 @@ window.__sendInquiry = function (endpoint, data) {
   document.getElementById('kw-make').addEventListener('click', function () {
     var s1 = document.getElementById('kw-status1');
     s1.textContent = '';
-    var need = ['t-name', 't-place', 't-email'].map(function (id) { return document.getElementById(id); });
+    var need = ['t-name', 't-place', 't-email', 't-link'].map(function (id) { return document.getElementById(id); });
     for (var i = 0; i < need.length; i++) if (!need[i].reportValidity()) return;
     var text = compose();
     if (!text) {
@@ -279,6 +308,7 @@ window.__sendInquiry = function (endpoint, data) {
       return;
     }
     attr.textContent = attribution();
+    linkShow.textContent = linkText(); linkShow.hidden = !linkShow.textContent;
     // keep their edits if they only went back to look; write it again if the answers changed
     if (text === madeFrom && final.value !== made) { show(2); fit(); return; }
     madeFrom = text;
@@ -337,18 +367,20 @@ window.__sendInquiry = function (endpoint, data) {
     var v = new FormData(form);
     var data = { form: 'testimonial', website: v.get('website') || '', services: v.getAll('services').join(', '),
       testimonial: final.value.trim(), attribution: attr.textContent,
-      show: { none: 'No name, just where they live', first: 'First name, last initial and where they live' }[v.get('show')] || 'Initials and where they live',
+      show: { none: 'No name, just where they live', first: 'First name, last initial and where they live', full: 'Full name and where they live' }[v.get('show')] || 'Initials and where they live',
       consent: v.get('consent') ? 'Yes' : '' };
+    var lk = linkKind(), lto = String(v.get('linkto') || '').trim();
+    data.show += lk === 'none' ? '. No contact link.' : '. Link to their ' + (lk === 'email' ? 'email: ' : 'WhatsApp: ') + lto;
     ['name', 'email', 'place'].concat(KEYS).forEach(function (k) { data[k] = String(v.get(k) || '').trim(); });
     var endpoint = form.getAttribute('data-endpoint'), btn = form.querySelector('button[type=submit]');
     var done = function () {
       form.innerHTML = he()
-        ? '<div class="kw-done"><h2>תודה רבה.</h2><p>ההמלצה שלכם בדרך אליי. אם אקצר אותה, אבדוק איתכם קודם.</p></div>'
-        : '<div class="kw-done"><h2>Thank you.</h2><p>Your testimonial is on its way to me. If I shorten it, I’ll check with you first.</p></div>';
+        ? '<div class="kw-done"><h2>תודה רבה.</h2><p>ההמלצה שלכם בדרך לשירה ולצוות שלה. אם ישנו בה משהו, הם יבדקו איתכם קודם.</p></div>'
+        : '<div class="kw-done"><h2>Thank you.</h2><p>Your testimonial is on its way to Shira and her team. If they change anything in it, they’ll check with you first.</p></div>';
       form.scrollIntoView({ block: 'start' });
     };
     var mail = function () {
-      var lines = ['Testimonial from ' + data.name, '', '“' + data.testimonial + '”', '— ' + data.attribution, '', 'Worked on: ' + data.services, 'Permission: ' + data.consent];
+      var lines = ['Testimonial from ' + data.name, '', '“' + data.testimonial + '”', '— ' + data.attribution, '', 'Worked on: ' + data.services, 'Name and link: ' + data.show, 'Permission: ' + data.consent];
       location.href = 'mailto:' + form.getAttribute('data-email') + '?subject=' + encodeURIComponent('Testimonial from ' + data.name) + '&body=' + encodeURIComponent(lines.join('\n'));
     };
     if (!endpoint || form.dataset.failed) { mail(); return; }

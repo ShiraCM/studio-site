@@ -67,7 +67,7 @@
         <li>Answer a few short questions, or write it in your own words. Short is fine.</li>
         <li>Tap a starter line if you’re not sure how to begin.</li>
         <li>Before you send it, you’ll see it written up and can change anything.</li>
-        <li>Your full name is never shown.</li>
+        <li>You choose how your name appears, and whether other buyers can reach you.</li>
       </ul>
       <p class="kw-thanks">Thank you for taking the time.</p>
       <p class="about-sign kw-sig" lang="en">Shira Svei</p>
@@ -128,10 +128,18 @@
       <label for="t-email">Email <small>for us only</small><input id="t-email" name="email" type="email" autocomplete="email" required></label>
       <fieldset class="kw-show">
         <legend>How should we show it?</legend>
+        <label><input type="radio" name="show" value="full"> Your full name and where you live <small>e.g. “Rachel Levi, New Jersey”</small></label>
         <label><input type="radio" name="show" value="first"> Your first name, last initial and where you live <small>e.g. “Rachel L., New Jersey”</small></label>
         <label><input type="radio" name="show" value="initials" checked> Your initials and where you live <small>e.g. “R. L., New Jersey”</small></label>
         <label><input type="radio" name="show" value="none"> No name, just where you live <small>e.g. “A client from New Jersey”</small></label>
       </fieldset>
+      <fieldset class="kw-show kw-link">
+        <legend>May we add a link so other buyers can contact you? <small>optional</small></legend>
+        <label><input type="radio" name="link" value="none" checked> No, please don’t</label>
+        <label><input type="radio" name="link" value="email"> Yes, link to my email</label>
+        <label><input type="radio" name="link" value="whatsapp"> Yes, link to my WhatsApp</label>
+      </fieldset>
+      <label for="t-link" class="kw-linkto" hidden><span id="t-link-l">Email to link to</span><input id="t-link" name="linkto"></label>
       <div class="actions">
         <button class="btn btn-primary" type="button" id="kw-make">See my testimonial</button>
         <output id="kw-status1" aria-live="polite"></output>
@@ -145,7 +153,7 @@
         <figure class="kw-card">
           <label class="kw-sr" for="t-final">Your testimonial</label>
           <textarea id="t-final" name="testimonial" rows="2" required></textarea>
-          <figcaption>— <span id="kw-attr"></span></figcaption>
+          <figcaption>— <span id="kw-attr"></span><span class="kw-linkshow" id="kw-linkshow" hidden></span></figcaption>
         </figure>
         <div class="kw-ai" id="kw-ai" hidden>
           <p>Drafted with AI from your answers. Please check it says what you mean.</p>
